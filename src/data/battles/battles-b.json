@@ -1,0 +1,222 @@
+[
+  {
+    "id": "tyre-332bc",
+    "name": "Siege of Tyre",
+    "year": "332 BC",
+    "location": "Tyre, Phoenicia (modern Lebanon)",
+    "era": "ancient",
+    "viewpoint": "Macedonian army and allied fleet (Alexander the Great)",
+    "outcome": "victory",
+    "terrain": "walled_city",
+    "terrain_alt": ["coast_sea"],
+    "force_ratio": "overwhelming_force",
+    "composition": ["naval", "artillery_siege_engines", "infantry"],
+    "supply": "well_supplied",
+    "supply_alt": [],
+    "summary": "Alexander besieged the island city of Tyre for about seven months, building a causeway to reach its walls.",
+    "decided_by": "The Macedonians could not storm an island, so they built a causeway and then won control of the sea with fleets from other Phoenician and Cypriot cities. Siege engines on ships and a breach finished the job.",
+    "lessons": [
+      "When the terrain says no, change the terrain: the island became a peninsula.",
+      "Defenders improvise: ancient writers report fire ships, sea raids and other desperate tricks.",
+      "After a long siege, anger spills over: the fall of the city was followed by mass killing and enslavement."
+    ]
+  },
+  {
+    "id": "constantinople-1453",
+    "name": "Fall of Constantinople",
+    "year": "1453",
+    "location": "Constantinople (modern Istanbul)",
+    "era": "medieval",
+    "viewpoint": "Byzantine defenders (Constantine XI)",
+    "outcome": "defeat",
+    "terrain": "walled_city",
+    "terrain_alt": ["coast_sea"],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry", "naval"],
+    "supply": "cut_off_starving",
+    "supply_alt": [],
+    "summary": "An Ottoman army many times larger than the defending garrison besieged Constantinople for about 53 days before storming it.",
+    "decided_by": "The great land walls had held for centuries, but Ottoman cannons battered them, ships were dragged overland to bypass the harbor chain, and the garrison was too small to man every stretch. The wounding of a key commander during the final assault shook the defense.",
+    "lessons": [
+      "The end of an era can feel slow and then sudden: use the days of waiting and false hope.",
+      "A commander leaving his post wounded can break morale in minutes.",
+      "Walls are only as strong as the number of people standing on them."
+    ]
+  },
+  {
+    "id": "rorkes-drift-1879",
+    "name": "Defence of Rorke's Drift",
+    "year": "1879",
+    "location": "Rorke's Drift, Natal (modern South Africa)",
+    "era": "modern",
+    "viewpoint": "British garrison (24th Foot)",
+    "outcome": "victory",
+    "terrain": "walled_city",
+    "terrain_alt": [],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry"],
+    "supply": "well_supplied",
+    "supply_alt": [],
+    "summary": "About 150 British and colonial soldiers held a small fortified mission station against several thousand Zulu warriors through one night in January 1879.",
+    "decided_by": "The defenders built barricades from mealie bags and biscuit boxes, fell back to a tighter inner position when the outer line failed, and kept up disciplined rifle fire until the Zulu withdrew.",
+    "lessons": [
+      "A shrinking perimeter is a story engine: each fallback raises the stakes.",
+      "Ordinary supply items (sacks, crates, a hospital roof) become the walls: small details feel real.",
+      "Eleven Victoria Crosses were awarded for one night: heroism is easier to see in a small space."
+    ]
+  },
+  {
+    "id": "stalingrad-1942",
+    "name": "Battle of Stalingrad (encirclement phase)",
+    "year": "1942-1943",
+    "location": "Stalingrad (modern Volgograd), Russia",
+    "era": "modern",
+    "viewpoint": "German 6th Army (encircled)",
+    "outcome": "defeat",
+    "terrain": "walled_city",
+    "terrain_alt": ["river_crossing"],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry", "artillery_siege_engines"],
+    "supply": "cut_off_starving",
+    "supply_alt": ["weather_crisis"],
+    "summary": "After months of street fighting, the German 6th Army was encircled by a Soviet counteroffensive in November 1942 and forced to surrender by early February 1943.",
+    "decided_by": "Soviet armies attacked the weaker flanks and closed the ring. Promised air supply never came close to feeding the trapped army, and winter finished what hunger started.",
+    "lessons": [
+      "Broken promises of resupply are a powerful beat: soldiers hope, then watch the planes fail.",
+      "Urban ruins create tiny, intense battles fought over rooms and stairwells rather than miles.",
+      "Cold, hunger and disease kill more slowly than bullets, and wear down morale worse."
+    ]
+  },
+  {
+    "id": "teutoburg-9ad",
+    "name": "Battle of the Teutoburg Forest",
+    "year": "9 AD",
+    "location": "northwestern Germany",
+    "era": "ancient",
+    "viewpoint": "Roman column (Publius Quinctilius Varus)",
+    "outcome": "defeat",
+    "terrain": "forest",
+    "terrain_alt": [],
+    "force_ratio": "roughly_equal",
+    "composition": ["infantry"],
+    "supply": "weather_crisis",
+    "supply_alt": [],
+    "summary": "Three Roman legions marching through a German forest were ambushed over several days by tribes led by Arminius, a former Roman ally.",
+    "decided_by": "Strung out in a long column on narrow tracks in storms and mud, the Romans could not form up. Arminius' warriors attacked from cover again and again until the force was destroyed.",
+    "lessons": [
+      "The betrayal came from someone the commander trusted and had even honored.",
+      "Rain, mud and trees remove the advantages of discipline and formation.",
+      "The loss shocked an empire: write the aftermath, not just the ambush."
+    ]
+  },
+  {
+    "id": "agincourt-1415",
+    "name": "Battle of Agincourt",
+    "year": "1415",
+    "location": "Agincourt (Azincourt), northern France",
+    "era": "medieval",
+    "viewpoint": "English army (Henry V)",
+    "outcome": "victory",
+    "terrain": "forest",
+    "terrain_alt": ["open_plains"],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["archers_skirmishers", "infantry"],
+    "supply": "cut_off_starving",
+    "supply_alt": ["weather_crisis"],
+    "summary": "A tired, sick, hungry English army, mostly longbowmen, defeated a much larger French army on a narrow muddy field flanked by woods.",
+    "decided_by": "The woods squeezed the French attack into a tight front. Heavy rain had turned the plowed field to mud, so armored knights tired, were shot by volleys of arrows, and were killed in the crush.",
+    "lessons": [
+      "Armor is only strong while you can move: show knights stuck in mud.",
+      "The winning army was in terrible shape: illness and hunger do not rule out a victory.",
+      "A harsh order about prisoners is a morally gray choice, and chroniclers disagree about the reasons."
+    ]
+  },
+  {
+    "id": "carrhae-53bc",
+    "name": "Battle of Carrhae",
+    "year": "53 BC",
+    "location": "near Harran, southeastern Turkiye",
+    "era": "ancient",
+    "viewpoint": "Roman army (Crassus)",
+    "outcome": "defeat",
+    "terrain": "desert",
+    "terrain_alt": ["open_plains"],
+    "force_ratio": "overwhelming_force",
+    "composition": ["infantry"],
+    "supply": "weather_crisis",
+    "supply_alt": [],
+    "summary": "A Roman army of roughly 40,000 was destroyed by a much smaller Parthian force of horse archers and armored cavalry on the Mesopotamian plain.",
+    "decided_by": "The Roman infantry could not catch the mounted archers, and a camel train kept the Parthians supplied with arrows. Heat, thirst and constant arrow fire wore the Romans down.",
+    "lessons": [
+      "Numbers do not win if you cannot force the enemy to fight.",
+      "Arrow supply is a story detail: a camel train changes the logic of the battle.",
+      "The commander died during what was supposed to be a parley: a classic betrayal at the negotiating table."
+    ]
+  },
+  {
+    "id": "hattin-1187",
+    "name": "Battle of Hattin",
+    "year": "1187",
+    "location": "Horns of Hattin, near the Sea of Galilee (modern Israel)",
+    "era": "medieval",
+    "viewpoint": "Crusader army of the Kingdom of Jerusalem",
+    "outcome": "defeat",
+    "terrain": "desert",
+    "terrain_alt": [],
+    "force_ratio": "roughly_equal",
+    "composition": ["heavy_cavalry", "infantry"],
+    "supply": "cut_off_starving",
+    "supply_alt": ["weather_crisis"],
+    "summary": "Saladin's army destroyed the main field army of the Crusader kingdom of Jerusalem after it marched across a dry plateau in July heat.",
+    "decided_by": "The Crusaders left their water, were harassed by horse archers on the march, and camped without water. Saladin's men lit brush fires, and the weakened army was shattered at the Horns of Hattin.",
+    "lessons": [
+      "Thirst can defeat an army before it fights: show cracked lips and failing horses.",
+      "A war council split by rivalries can make a fatal choice.",
+      "Smoke and fire from dry brush are cheap, brutal weapons."
+    ]
+  },
+  {
+    "id": "salamis-480bc",
+    "name": "Battle of Salamis",
+    "year": "480 BC",
+    "location": "Strait of Salamis, near Athens, Greece",
+    "era": "ancient",
+    "viewpoint": "Greek allied fleet (Themistocles)",
+    "outcome": "victory",
+    "terrain": "coast_sea",
+    "terrain_alt": [],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["naval"],
+    "supply": "well_supplied",
+    "supply_alt": [],
+    "summary": "A smaller Greek fleet lured the Persian navy into the narrow strait between Salamis and the mainland and defeated it.",
+    "decided_by": "In the cramped waters the larger Persian fleet could not maneuver, and ships fouled one another. The Greeks' tighter, closer fight turned the numbers against the Persians.",
+    "lessons": [
+      "A false message or defector can pull a king into a trap.",
+      "A ruler watching from a throne sees only what the smoke lets him see.",
+      "The Greek allies argued until the last night about whether to fight: show the fear behind the choice."
+    ]
+  },
+  {
+    "id": "lepanto-1571",
+    "name": "Battle of Lepanto",
+    "year": "1571",
+    "location": "Gulf of Patras, western Greece",
+    "era": "early_modern",
+    "viewpoint": "Holy League fleet (Don John of Austria)",
+    "outcome": "victory",
+    "terrain": "coast_sea",
+    "terrain_alt": [],
+    "force_ratio": "roughly_equal",
+    "composition": ["naval", "artillery_siege_engines", "archers_skirmishers"],
+    "supply": "well_supplied",
+    "supply_alt": [],
+    "summary": "A Christian alliance of Spanish, Venetian, Papal and other galleys met the Ottoman fleet in one of the last great galley battles.",
+    "decided_by": "Heavily gunned galleasses disrupted the Ottoman line, and then the fight became hundreds of boarding actions in which firearms outmatched bows. Ottoman command faltered when their admiral was killed.",
+    "lessons": [
+      "New technology (big guns, firearms) changes the feel of old fighting platforms.",
+      "Rowers were often chained or conscripted people too: their fate is a rich, neglected detail.",
+      "The victory looked decisive, but the Ottomans rebuilt their fleet within a year."
+    ]
+  }
+]
