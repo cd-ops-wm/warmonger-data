@@ -1,27 +1,27 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
 
-import { SECTIONS, fromSearch, labelsFor, type ScenarioSearch } from "@/lib/scenario";
+import { battles } from "@/lib/battles";
+import { PART_MAX, findMatches, type Match, type Scenario, type ScoreParts } from "@/lib/matching";
+import {
+  SECTIONS,
+  fromSearch,
+  labelsFor,
+  parseScenarioSearch,
+  toSearch,
+  type Selection,
+} from "@/lib/scenario";
 
-const TITLE = "Your scenario — Warmonger";
+const TITLE = "Your matching battles — Warmonger";
 const DESCRIPTION =
-  "The terrain, force ratio, army composition and supply situation you chose for your fictional battle.";
-
-function readString(value: unknown): string | undefined {
-  return typeof value === "string" && value.length > 0 ? value : undefined;
-}
+  "The three real historical battles that most resemble your fictional scenario, with what decided them and lessons for your story.";
 
 export const Route = createFileRoute("/results")({
-  validateSearch: (search: Record<string, unknown>): ScenarioSearch => {
-    const out: ScenarioSearch = {};
-    const terrain = readString(search["terrain"]);
-    const ratio = readString(search["ratio"]);
-    const comp = readString(search["comp"]);
-    const supply = readString(search["supply"]);
-    if (terrain) out.terrain = terrain;
-    if (ratio) out.ratio = ratio;
-    if (comp) out.comp = comp;
-    if (supply) out.supply = supply;
-    return out;
+  validateSearch: parseScenarioSearch,
+  // A missing or invalid choice sends the visitor back to the form.
+  beforeLoad: ({ search }) => {
+    if (!fromSearch(search)) throw redirect({ to: "/" });
   },
   head: () => ({
     meta: [
@@ -36,11 +36,63 @@ export const Route = createFileRoute("/results")({
   component: Results,
 });
 
-const changeButton =
-  "inline-flex min-h-14 w-full items-center justify-center rounded-lg border border-primary px-6 text-lg font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const buttonBase =
+  "inline-flex min-h-14 w-full items-center justify-center rounded-lg border border-primary px-6 text-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const outlineButton = `${buttonBase} text-primary hover:bg-primary hover:text-primary-foreground`;
+const solidButton = `${buttonBase} bg-primary text-primary-foreground hover:bg-primary/90`;
+
+const OUTCOMES: Record<string, { label: string; className: string }> = {
+  victory: {
+    label: "Victory",
+    className: "border-outcome-victory/60 bg-outcome-victory/15 text-outcome-victory",
+  },
+  defeat: {
+    label: "Defeat",
+    className: "border-outcome-defeat/60 bg-outcome-defeat/15 text-outcome-defeat",
+  },
+  pyrrhic: {
+    label: "Pyrrhic",
+    className: "border-outcome-pyrrhic/60 bg-outcome-pyrrhic/15 text-outcome-pyrrhic",
+  },
+  narrow_escape: {
+    label: "Narrow escape",
+    className: "border-outcome-escape/60 bg-outcome-escape/15 text-outcome-escape",
+  },
+};
+
+const PARTS: ReadonlyArray<{ key: keyof ScoreParts; label: string }> = [
+  { key: "terrain", label: "Terrain" },
+  { key: "ratio", label: "Force ratio" },
+  { key: "composition", label: "Composition" },
+  { key: "supply", label: "Supply" },
+];
+
+function toScenario(selection: Selection): Scenario {
+  return {
+    terrain: selection.terrain[0] ?? "",
+    ratio: selection.ratio[0] ?? "",
+    comp: selection.comp,
+    supply: selection.supply[0] ?? "",
+  };
+}
 
 function Results() {
   const selection = fromSearch(Route.useSearch());
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+
+  if (!selection) return null;
+
+  const { matches, isLooseMatch } = findMatches(toScenario(selection), battles);
+  const recap = SECTIONS.map((section) => labelsFor(selection, section).join(", ")).join(" · ");
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+  }
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-16 pt-10 sm:pt-16">
@@ -48,33 +100,169 @@ function Results() {
         Warmonger
       </p>
       <h1 className="font-display text-4xl leading-[1.1] text-foreground sm:text-5xl">
-        Your scenario
+        Your matching battles
       </h1>
+      <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+        <span className="font-semibold text-foreground">Your scenario:</span> {recap}
+      </p>
 
-      {selection ? (
-        <dl className="mt-10 divide-y divide-border border-y border-border">
-          {SECTIONS.map((section) => (
-            <div key={section.key} className="py-5">
-              <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                {section.title}
-              </dt>
-              <dd className="mt-2 font-display text-xl leading-snug text-foreground">
-                {labelsFor(selection, section).join(", ")}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
-        <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-          This scenario is incomplete. Go back and answer all four sections.
+      {isLooseMatch && (
+        <p
+          role="status"
+          className="mt-8 rounded-lg border border-primary bg-accent px-4 py-3 text-base font-medium text-accent-foreground"
+        >
+          No close match, here are the nearest.
         </p>
       )}
 
-      <div className="mt-10">
-        <Link to="/" className={changeButton}>
+      <ol className="mt-8 space-y-6">
+        {matches.map((match, index) => (
+          <li key={match.battle.id}>
+            <BattleCard match={match} rank={index + 1} defaultOpen={index === 0} />
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-10 grid gap-3 sm:grid-cols-2">
+        <Link to="/" search={toSearch(selection)} className={outlineButton}>
           Change my scenario
         </Link>
+        <button type="button" onClick={() => void copyLink()} className={solidButton}>
+          Copy link to this scenario
+        </button>
       </div>
+      <p role="status" className="mt-3 min-h-5 text-center text-sm text-muted-foreground">
+        {copyState === "copied" && "Link copied."}
+        {copyState === "failed" &&
+          "Could not copy. Copy the address from your browser's address bar instead."}
+      </p>
+
+      <p className="mt-10 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
+        Troop numbers are scholarly estimates, and tags reflect curator judgment.
+      </p>
     </main>
+  );
+}
+
+function BattleCard({
+  match,
+  rank,
+  defaultOpen,
+}: {
+  match: Match;
+  rank: number;
+  defaultOpen: boolean;
+}) {
+  const { battle, score } = match;
+  const outcome = OUTCOMES[battle.outcome] ?? {
+    label: battle.outcome,
+    className: "border-border bg-muted text-foreground",
+  };
+
+  return (
+    <article className="rounded-lg border border-border bg-card p-5 text-card-foreground sm:p-6">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            Match {rank}
+          </p>
+          <h2 className="mt-1 font-display text-2xl leading-tight text-foreground sm:text-3xl">
+            {battle.name}
+          </h2>
+        </div>
+        <p className="shrink-0 text-right">
+          <span className="block font-display text-3xl leading-none text-primary">
+            {Math.round(score.total)}%
+          </span>
+          <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground">match</span>
+        </p>
+      </div>
+
+      <p className="mt-2 text-base text-muted-foreground">
+        {battle.year} · {battle.location}
+      </p>
+
+      <p className="mt-4">
+        <span
+          className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${outcome.className}`}
+        >
+          {outcome.label}
+        </span>
+      </p>
+
+      <p className="mt-4 text-base leading-relaxed text-foreground">
+        <span className="text-muted-foreground">You are playing:</span> {battle.viewpoint}
+      </p>
+
+      <ul className="mt-4 flex flex-wrap gap-2" aria-label="Score breakdown">
+        {PARTS.map((part) => (
+          <li
+            key={part.key}
+            className="rounded-md border border-border bg-secondary px-2.5 py-1 text-sm text-secondary-foreground"
+          >
+            {part.label} {score.parts[part.key]}/{PART_MAX[part.key]}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-5 divide-y divide-border border-t border-border">
+        <Disclosure title="What happened" defaultOpen={defaultOpen}>
+          <p>{battle.summary}</p>
+        </Disclosure>
+        <Disclosure
+          title="How terrain, numbers and supply decided it"
+          defaultOpen={defaultOpen}
+        >
+          <p>{battle.decided_by}</p>
+        </Disclosure>
+        <Disclosure title="Lessons for Your Story" defaultOpen={defaultOpen}>
+          <ul className="list-disc space-y-2 pl-5">
+            {battle.lessons.map((lesson, index) => (
+              <li key={index}>{lesson}</li>
+            ))}
+          </ul>
+        </Disclosure>
+      </div>
+    </article>
+  );
+}
+
+function Disclosure({
+  title,
+  defaultOpen,
+  children,
+}: {
+  title: string;
+  defaultOpen: boolean;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const panelId = useId();
+
+  return (
+    <section>
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((prev) => !prev)}
+          className="grid min-h-12 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 text-left font-display text-lg text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <span className="min-w-0">{title}</span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`size-5 shrink-0 text-primary transition-transform ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </h3>
+      <div
+        id={panelId}
+        hidden={!open}
+        className="pb-4 text-base leading-relaxed text-muted-foreground"
+      >
+        {children}
+      </div>
+    </section>
   );
 }

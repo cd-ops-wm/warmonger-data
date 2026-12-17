@@ -108,6 +108,16 @@ export function isScenarioComplete(selection: Selection): boolean {
 
 export type ScenarioSearch = { terrain?: string; ratio?: string; comp?: string; supply?: string };
 
+/** Keeps only the non-empty text values of the four scenario fields from a raw URL search. */
+export function parseScenarioSearch(search: Record<string, unknown>): ScenarioSearch {
+  const out: ScenarioSearch = {};
+  for (const section of SECTIONS) {
+    const value = search[section.key];
+    if (typeof value === "string" && value.length > 0) out[section.key] = value;
+  }
+  return out;
+}
+
 /** URL form: one ID per section, composition as a comma-separated list in display order. */
 export function toSearch(selection: Selection): Required<ScenarioSearch> {
   const join = (section: Section) =>

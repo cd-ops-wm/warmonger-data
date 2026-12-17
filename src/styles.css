@@ -72,6 +72,10 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-outcome-victory: var(--outcome-victory);
+  --color-outcome-defeat: var(--outcome-defeat);
+  --color-outcome-pyrrhic: var(--outcome-pyrrhic);
+  --color-outcome-escape: var(--outcome-escape);
 }
 
 :root {
@@ -110,6 +114,11 @@
   --sidebar-accent-foreground: oklch(0.925 0.035 85);
   --sidebar-border: oklch(0.36 0.015 80);
   --sidebar-ring: oklch(0.8 0.09 85);
+  /* Battle outcome badges. */
+  --outcome-victory: oklch(0.8 0.11 150);
+  --outcome-defeat: oklch(0.76 0.14 25);
+  --outcome-pyrrhic: oklch(0.8 0.13 60);
+  --outcome-escape: oklch(0.8 0.08 235);
 }
 
 @layer base {

@@ -5,8 +5,10 @@ import { useState, type FormEvent } from "react";
 import {
   EMPTY_SELECTION,
   SECTIONS,
+  fromSearch,
   isScenarioComplete,
   isSectionAnswered,
+  parseScenarioSearch,
   toSearch,
   toggleOption,
   type Section,
@@ -18,6 +20,8 @@ const DESCRIPTION =
   "A free tool for writers, worldbuilders, game masters and screenwriters: describe your fictional battle and find the real historical ones that resemble it.";
 
 export const Route = createFileRoute("/")({
+  // Choices carried back from the results page pre-fill the form.
+  validateSearch: parseScenarioSearch,
   head: () => ({
     meta: [
       { title: TITLE },
@@ -33,7 +37,8 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const navigate = useNavigate();
-  const [selection, setSelection] = useState<Selection>(EMPTY_SELECTION);
+  const search = Route.useSearch();
+  const [selection, setSelection] = useState<Selection>(() => fromSearch(search) ?? EMPTY_SELECTION);
   const complete = isScenarioComplete(selection);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {

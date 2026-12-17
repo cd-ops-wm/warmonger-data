@@ -13,6 +13,9 @@ export type Match = { battle: Battle; score: BattleScore };
 
 export type MatchResult = { matches: Match[]; isLooseMatch: boolean };
 
+/** The most each part can score; together they add up to 100. */
+export const PART_MAX: ScoreParts = { terrain: 30, ratio: 25, composition: 25, supply: 20 };
+
 export const MAX_MATCHES = 3;
 export const LOOSE_MATCH_BELOW = 35;
 export const VARIETY_WINDOW = 10;
