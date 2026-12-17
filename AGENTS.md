@@ -33,3 +33,4 @@ use the editor.
 
 - Scenario option IDs, labels and selection rules live only in `src/lib/scenario.ts`; pages read from it. Why: the IDs are the stored URL values and must stay identical everywhere.
 - No backend, sign-in, database or paid service. Why: the user wants a free, static tool.
+- Battle data lives as JSON files in `src/data/battles/`, loaded and validated only through `src/lib/battles.ts`; its allowed tags derive from `src/lib/scenario.ts`. Why: one loader, one set of tags.
