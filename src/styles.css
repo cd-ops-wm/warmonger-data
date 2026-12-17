@@ -130,7 +130,39 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    overflow-wrap: break-word;
   }
+
+  /* One clear keyboard focus ring everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* Visitors who ask for reduced motion get instant changes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Quick fade for content that appears on tap. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+.reveal {
+  animation: reveal 150ms ease-out;
 }
 
 /* Large tappable choice card wrapping a hidden radio or checkbox. */
@@ -147,16 +179,23 @@
   cursor: pointer;
   transition:
     border-color 150ms,
-    background-color 150ms;
+    background-color 150ms,
+    box-shadow 150ms,
+    opacity 150ms;
+}
+
+.option-card:active {
+  background-color: var(--accent);
 }
 
 .option-card:hover {
   border-color: var(--primary);
 }
 
-.option-card:focus-within {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+/* The hidden radio or checkbox takes keyboard focus; the ring is drawn on its card. */
+.option-card:has(input:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .option-card[data-checked="true"] {
@@ -180,6 +219,9 @@
   height: 1.375rem;
   border: 1.5px solid var(--muted-foreground);
   color: var(--primary-foreground);
+  transition:
+    border-color 150ms,
+    background-color 150ms;
 }
 
 .option-card[data-checked="true"] .option-mark {

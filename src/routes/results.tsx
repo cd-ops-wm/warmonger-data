@@ -30,14 +30,16 @@ export const Route = createFileRoute("/results")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "/results" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "/results" }],
   }),
   component: Results,
 });
 
 const buttonBase =
-  "inline-flex min-h-14 w-full items-center justify-center rounded-lg border border-primary px-6 text-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex min-h-14 w-full items-center justify-center rounded-lg border border-primary px-6 text-center text-base font-semibold transition-colors duration-150 min-[400px]:text-lg";
 const outlineButton = `${buttonBase} text-primary hover:bg-primary hover:text-primary-foreground`;
 const solidButton = `${buttonBase} bg-primary text-primary-foreground hover:bg-primary/90`;
 
@@ -95,11 +97,11 @@ function Results() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-16 pt-10 sm:pt-16">
+    <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
       <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
         Warmonger
       </p>
-      <h1 className="font-display text-4xl leading-[1.1] text-foreground sm:text-5xl">
+      <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
         Your matching battles
       </h1>
       <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
@@ -109,7 +111,7 @@ function Results() {
       {isLooseMatch && (
         <p
           role="status"
-          className="mt-8 rounded-lg border border-primary bg-accent px-4 py-3 text-base font-medium text-accent-foreground"
+          className="reveal mt-8 rounded-lg border border-primary bg-accent px-4 py-3 text-base font-medium text-accent-foreground"
         >
           No close match, here are the nearest.
         </p>
@@ -160,8 +162,8 @@ function BattleCard({
   };
 
   return (
-    <article className="rounded-lg border border-border bg-card p-5 text-card-foreground sm:p-6">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+    <article className="rounded-lg border border-border bg-card p-4 text-card-foreground min-[400px]:p-5 sm:p-6">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Match {rank}
@@ -247,19 +249,19 @@ function Disclosure({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((prev) => !prev)}
-          className="grid min-h-12 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 text-left font-display text-lg text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="grid min-h-12 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3 text-left font-display text-lg text-foreground transition-colors duration-150 hover:text-primary"
         >
           <span className="min-w-0">{title}</span>
           <ChevronDown
             aria-hidden="true"
-            className={`size-5 shrink-0 text-primary transition-transform ${open ? "rotate-180" : ""}`}
+            className={`size-5 shrink-0 text-primary transition-transform duration-150 ${open ? "rotate-180" : ""}`}
           />
         </button>
       </h3>
       <div
         id={panelId}
         hidden={!open}
-        className="pb-4 text-base leading-relaxed text-muted-foreground"
+        className="reveal pb-4 text-base leading-relaxed text-muted-foreground"
       >
         {children}
       </div>
