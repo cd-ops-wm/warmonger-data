@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Scenario option IDs, labels and selection rules live only in `src/lib/scenario.ts`; pages read from it. Why: the IDs are the stored URL values and must stay identical everywhere.
+- No backend, sign-in, database or paid service. Why: the user wants a free, static tool.
