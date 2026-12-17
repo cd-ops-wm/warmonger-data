@@ -1,0 +1,222 @@
+[
+  {
+    "id": "thermopylae-480bc",
+    "name": "Battle of Thermopylae",
+    "year": "480 BC",
+    "location": "Malian coast, central Greece",
+    "era": "ancient",
+    "viewpoint": "Greek allied rearguard (Leonidas)",
+    "outcome": "defeat",
+    "terrain": "mountain_pass",
+    "terrain_alt": ["coast_sea"],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry"],
+    "supply": "foraging",
+    "supply_alt": [],
+    "summary": "A few thousand Greeks, including 300 Spartans, blocked Xerxes' vast Persian army in a narrow coastal pass for several days before being outflanked.",
+    "decided_by": "The pass was so narrow that Persian numbers could not be brought to bear. It fell when a local showed the Persians a mountain track that circled behind the defenders.",
+    "lessons": [
+      "A chokepoint turns a numbers problem into an endurance problem: write the rotation of fresh fighters and the piles of bodies.",
+      "The fatal weakness is often a forgotten side path and someone who knows it.",
+      "A hopeless stand can still help win the war by buying days elsewhere: let your hero's defeat matter."
+    ]
+  },
+  {
+    "id": "morgarten-1315",
+    "name": "Battle of Morgarten",
+    "year": "1315",
+    "location": "Lake Ageri shore, Swiss Alps",
+    "era": "medieval",
+    "viewpoint": "Swiss Confederate infantry",
+    "outcome": "victory",
+    "terrain": "mountain_pass",
+    "terrain_alt": ["forest"],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry"],
+    "supply": "foraging",
+    "supply_alt": [],
+    "summary": "Swiss Confederates ambushed a Habsburg army as it marched in column along a narrow lakeside track in the Alps.",
+    "decided_by": "Knights strung out between steep slopes and a lake could not charge or turn. Swiss infantry struck from above with halberds, and the column collapsed into its own rear.",
+    "lessons": [
+      "Heavy cavalry is a liability in a narrow defile: show horses panicking and blocking each other.",
+      "Locals who know the slopes can stage an ambush an invader's scouts never see.",
+      "The rout is worst at the back of the column, where men cannot see what is happening until it is too late."
+    ]
+  },
+  {
+    "id": "marathon-490bc",
+    "name": "Battle of Marathon",
+    "year": "490 BC",
+    "location": "Marathon plain, Attica, Greece",
+    "era": "ancient",
+    "viewpoint": "Athenian and Plataean hoplites",
+    "outcome": "victory",
+    "terrain": "open_plains",
+    "terrain_alt": ["coast_sea"],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry"],
+    "supply": "well_supplied",
+    "supply_alt": [],
+    "summary": "About 10,000 Athenians and Plataeans defeated a Persian landing force, estimated at twice their number or more, on a coastal plain.",
+    "decided_by": "The Greeks thinned their center, strengthened both wings and advanced at a run to shorten the time under Persian arrows. The wings then closed in on the Persian center.",
+    "lessons": [
+      "Deliberately weakening your center can be a trap rather than a mistake.",
+      "Charging into archery range costs lungs and discipline: show the exhausted line afterward.",
+      "Victory is not the end: the Athenians then had to march home before the Persian fleet reached Athens."
+    ]
+  },
+  {
+    "id": "cannae-216bc",
+    "name": "Battle of Cannae",
+    "year": "216 BC",
+    "location": "Apulia, southern Italy",
+    "era": "ancient",
+    "viewpoint": "Carthaginian army (Hannibal)",
+    "outcome": "victory",
+    "terrain": "open_plains",
+    "terrain_alt": ["river_crossing"],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["heavy_cavalry", "infantry"],
+    "supply": "foraging",
+    "supply_alt": [],
+    "summary": "Hannibal's army, roughly 50,000 strong, surrounded and destroyed a larger Roman army in one afternoon. Tens of thousands of Romans died.",
+    "decided_by": "Hannibal bowed his center inward so the Romans pushed deeper into a pocket, while his veteran flanks and cavalry closed behind them. Packed Romans could barely use their weapons.",
+    "lessons": [
+      "Overconfident commanders read a retreating enemy as weakness.",
+      "A crowd cannot fight: describe the crush, the dust and the noise.",
+      "A stunning victory may still not win the war. Hannibal never took Rome."
+    ]
+  },
+  {
+    "id": "austerlitz-1805",
+    "name": "Battle of Austerlitz",
+    "year": "1805",
+    "location": "near Brno, Moravia (modern Czech Republic)",
+    "era": "early_modern",
+    "viewpoint": "French Grande Armee (Napoleon)",
+    "outcome": "victory",
+    "terrain": "open_plains",
+    "terrain_alt": [],
+    "force_ratio": "roughly_equal",
+    "composition": ["infantry", "heavy_cavalry", "artillery_siege_engines"],
+    "supply": "well_supplied",
+    "supply_alt": ["weather_crisis"],
+    "summary": "Napoleon baited a slightly larger Russo-Austrian army into attacking his apparently weak right flank, then struck its weakened center.",
+    "decided_by": "Morning fog hid the French setup, the allies left the high ground of the Pratzen Heights to chase the bait, and a French corps arrived just in time. Frozen ponds added to allied losses in the retreat.",
+    "lessons": [
+      "Looking weak on purpose is a plan: let your character fake a mistake.",
+      "Fog and timing create chances for a commander willing to gamble.",
+      "A rout is chaotic and personal: some soldiers surrender, some run across the ice."
+    ]
+  },
+  {
+    "id": "stirling-bridge-1297",
+    "name": "Battle of Stirling Bridge",
+    "year": "1297",
+    "location": "River Forth, Stirling, Scotland",
+    "era": "medieval",
+    "viewpoint": "Scottish army (Wallace and Moray)",
+    "outcome": "victory",
+    "terrain": "river_crossing",
+    "terrain_alt": [],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry"],
+    "supply": "foraging",
+    "supply_alt": [],
+    "summary": "A Scottish force attacked an English army as it crossed a narrow wooden bridge, destroying the part that had crossed.",
+    "decided_by": "The bridge was so narrow that the English could not bring their numbers or their knights across at once. The Scots waited until enough had crossed to be trapped, then cut off the bridge.",
+    "lessons": [
+      "A river crossing splits an enemy army in two: let your heroes wait for the right moment.",
+      "Hesitation followed by a rushed order is a classic setup for disaster.",
+      "One victory can change what a whole people believes is possible: show the morale shift."
+    ]
+  },
+  {
+    "id": "red-cliffs-208",
+    "name": "Battle of Red Cliffs",
+    "year": "208 AD",
+    "location": "Yangtze River, central China",
+    "era": "ancient",
+    "viewpoint": "Sun-Liu allied fleet",
+    "outcome": "victory",
+    "terrain": "river_crossing",
+    "terrain_alt": [],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["naval", "archers_skirmishers"],
+    "supply": "well_supplied",
+    "supply_alt": [],
+    "summary": "An allied southern fleet used fire ships to destroy the much larger fleet of the northern warlord Cao Cao on the Yangtze.",
+    "decided_by": "Cao Cao's northern troops were sick and unused to ships, and his vessels were packed close together. A feigned surrender and a favorable wind let fire ships do the rest.",
+    "lessons": [
+      "Unfamiliar terrain and disease can shrink a huge army before the battle starts.",
+      "A fake surrender is a classic ruse: make the enemy want to believe it.",
+      "Later legends inflated the numbers enormously: decide whether your story follows history or legend."
+    ]
+  },
+  {
+    "id": "berezina-1812",
+    "name": "Crossing of the Berezina",
+    "year": "1812",
+    "location": "Berezina River, Belarus",
+    "era": "early_modern",
+    "viewpoint": "French Grande Armee in retreat (Napoleon)",
+    "outcome": "narrow_escape",
+    "terrain": "river_crossing",
+    "terrain_alt": ["forest"],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry", "artillery_siege_engines"],
+    "supply": "cut_off_starving",
+    "supply_alt": ["weather_crisis"],
+    "summary": "Napoleon's retreating army, starving and freezing, crossed a river on hastily built bridges while Russian armies closed in from several directions.",
+    "decided_by": "French engineers worked in icy water to build two bridges, a feint fooled the Russians about the crossing point, and a rearguard held on. A jam of stragglers and a bridge collapse caused terrible losses.",
+    "lessons": [
+      "The heroes may be engineers and rearguards, not generals.",
+      "Panic among non-combatants can be deadlier than the enemy.",
+      "The order to burn the bridges and abandon those left behind is a hard moral beat."
+    ]
+  },
+  {
+    "id": "alesia-52bc",
+    "name": "Siege of Alesia",
+    "year": "52 BC",
+    "location": "Alesia, Gaul (modern Burgundy, France)",
+    "era": "ancient",
+    "viewpoint": "Roman army (Julius Caesar)",
+    "outcome": "victory",
+    "terrain": "walled_city",
+    "terrain_alt": [],
+    "force_ratio": "heavily_outnumbered",
+    "composition": ["infantry", "artillery_siege_engines"],
+    "supply": "cut_off_starving",
+    "supply_alt": [],
+    "summary": "Caesar besieged the Gallic leader Vercingetorix in a hilltop town, then held off a huge Gallic relief army while still besieging.",
+    "decided_by": "Roman engineers built two rings of ditches, walls and towers: one facing the town and one facing outward. Food ran out inside the town, and the relief army could not break both lines.",
+    "lessons": [
+      "Engineering wins: the story's grind is digging, not charging.",
+      "Starving civilians pushed out of the town and left between the lines is a harrowing, recorded detail.",
+      "Being besieger and besieged at the same time strains morale on both sides."
+    ]
+  },
+  {
+    "id": "masada-73ad",
+    "name": "Siege of Masada",
+    "year": "73-74 AD",
+    "location": "Masada, Judean Desert (modern Israel)",
+    "era": "ancient",
+    "viewpoint": "Roman Tenth Legion and auxiliaries (Flavius Silva)",
+    "outcome": "victory",
+    "terrain": "walled_city",
+    "terrain_alt": ["desert"],
+    "force_ratio": "overwhelming_force",
+    "composition": ["infantry", "artillery_siege_engines"],
+    "supply": "well_supplied",
+    "supply_alt": [],
+    "summary": "A Roman legion and auxiliaries besieged a few hundred Jewish rebels on a desert mountain fortress and built a huge ramp to reach its walls.",
+    "decided_by": "The defenders were safe from assault but could not break out. The Romans walled off the rock, camped around it, hauled in water and supplies, and spent months building the ramp.",
+    "lessons": [
+      "Overwhelming force still needs months of labor, and heat and water shortages hurt the besieger too.",
+      "The ending is told mainly by one ancient historian (Josephus) and modern historians dispute details: choose how your story handles uncertainty.",
+      "A siege ends when morale breaks, not only when the walls do."
+    ]
+  }
+]
