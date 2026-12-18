@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ResultsRouteImport } from './routes/results'
+import { Route as BattlesIndexRouteImport } from './routes/battles.index'
+import { Route as BattlesIdRouteImport } from './routes/battles.$id'
 import { Route as DebugDataRouteImport } from './routes/debug.data'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +25,16 @@ const ResultsRoute = ResultsRouteImport.update({
   path: '/results',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BattlesIndexRoute = BattlesIndexRouteImport.update({
+  id: '/battles/',
+  path: '/battles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BattlesIdRoute = BattlesIdRouteImport.update({
+  id: '/battles/$id',
+  path: '/battles/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DebugDataRoute = DebugDataRouteImport.update({
   id: '/debug/data',
   path: '/debug/data',
@@ -32,31 +44,40 @@ const DebugDataRoute = DebugDataRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/results': typeof ResultsRoute
+  '/battles/$id': typeof BattlesIdRoute
   '/debug/data': typeof DebugDataRoute
+  '/battles/': typeof BattlesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/results': typeof ResultsRoute
+  '/battles/$id': typeof BattlesIdRoute
   '/debug/data': typeof DebugDataRoute
+  '/battles': typeof BattlesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/results': typeof ResultsRoute
+  '/battles/$id': typeof BattlesIdRoute
   '/debug/data': typeof DebugDataRoute
+  '/battles/': typeof BattlesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/results' | '/debug/data'
+  fullPaths: '/' | '/results' | '/battles/$id' | '/debug/data' | '/battles/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/results' | '/debug/data'
-  id: '__root__' | '/' | '/results' | '/debug/data'
+  to: '/' | '/results' | '/battles/$id' | '/debug/data' | '/battles'
+  id:
+    '__root__' | '/' | '/results' | '/battles/$id' | '/debug/data' | '/battles/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ResultsRoute: typeof ResultsRoute
+  BattlesIdRoute: typeof BattlesIdRoute
   DebugDataRoute: typeof DebugDataRoute
+  BattlesIndexRoute: typeof BattlesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,6 +96,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResultsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/battles/': {
+      id: '/battles/'
+      path: '/battles'
+      fullPath: '/battles/'
+      preLoaderRoute: typeof BattlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/battles/$id': {
+      id: '/battles/$id'
+      path: '/battles/$id'
+      fullPath: '/battles/$id'
+      preLoaderRoute: typeof BattlesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/debug/data': {
       id: '/debug/data'
       path: '/debug/data'
@@ -88,7 +123,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ResultsRoute: ResultsRoute,
+  BattlesIdRoute: BattlesIdRoute,
   DebugDataRoute: DebugDataRoute,
+  BattlesIndexRoute: BattlesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

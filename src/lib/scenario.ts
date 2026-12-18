@@ -140,6 +140,12 @@ export function fromSearch(search: ScenarioSearch): Selection | null {
   return isScenarioComplete(selection) ? selection : null;
 }
 
+/** The readable label for one stored tag, or the tag itself when it is unknown. */
+export function labelForTag(key: SectionKey, id: string): string {
+  const section = SECTIONS.find((s) => s.key === key);
+  return section?.options.find((o) => o.id === id)?.label ?? id;
+}
+
 export function labelsFor(selection: Selection, section: Section): string[] {
   return section.options.filter((o) => selection[section.key].includes(o.id)).map((o) => o.label);
 }

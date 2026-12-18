@@ -1,7 +1,7 @@
 // The battle database: every .json file in src/data/battles/ is loaded at build time.
 // A file may hold one battle object or a list of battles.
 
-import { SECTIONS, type SectionKey } from "@/lib/scenario";
+import { SECTIONS, type Option, type SectionKey } from "@/lib/scenario";
 
 export type Battle = {
   id: string;
@@ -21,6 +21,29 @@ export type Battle = {
   decided_by: string;
   lessons: string[];
 };
+
+// Readable labels for the two battle-only fields, in display order.
+export const ERAS: readonly Option[] = [
+  { id: "ancient", label: "Ancient" },
+  { id: "medieval", label: "Medieval" },
+  { id: "early_modern", label: "Early modern" },
+  { id: "modern", label: "Modern" },
+];
+
+export const OUTCOMES: readonly Option[] = [
+  { id: "victory", label: "Victory" },
+  { id: "defeat", label: "Defeat" },
+  { id: "pyrrhic", label: "Pyrrhic" },
+  { id: "narrow_escape", label: "Narrow escape" },
+];
+
+export function eraLabel(id: string): string {
+  return ERAS.find((o) => o.id === id)?.label ?? id;
+}
+
+export function outcomeLabel(id: string): string {
+  return OUTCOMES.find((o) => o.id === id)?.label ?? id;
+}
 
 // Allowed tags come from the scenario form, so the two can never drift apart.
 function tagsFor(key: SectionKey): readonly string[] {
@@ -148,3 +171,7 @@ validateBattles(loaded);
 
 // Entries that are not objects at all are left out; everything else is kept and only warned about.
 export const battles: Battle[] = loaded.filter(isRecord) as Battle[];
+
+export function findBattle(id: string): Battle | undefined {
+  return battles.find((battle) => battle.id === id);
+}

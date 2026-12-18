@@ -2,6 +2,7 @@ import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
+import { OutcomeBadge } from "@/components/outcome-badge";
 import { battles } from "@/lib/battles";
 import { PART_MAX, findMatches, type Match, type Scenario, type ScoreParts } from "@/lib/matching";
 import {
@@ -42,25 +43,6 @@ const buttonBase =
   "inline-flex min-h-14 w-full items-center justify-center rounded-lg border border-primary px-6 text-center text-base font-semibold transition-colors duration-150 min-[400px]:text-lg";
 const outlineButton = `${buttonBase} text-primary hover:bg-primary hover:text-primary-foreground`;
 const solidButton = `${buttonBase} bg-primary text-primary-foreground hover:bg-primary/90`;
-
-const OUTCOMES: Record<string, { label: string; className: string }> = {
-  victory: {
-    label: "Victory",
-    className: "border-outcome-victory/60 bg-outcome-victory/15 text-outcome-victory",
-  },
-  defeat: {
-    label: "Defeat",
-    className: "border-outcome-defeat/60 bg-outcome-defeat/15 text-outcome-defeat",
-  },
-  pyrrhic: {
-    label: "Pyrrhic",
-    className: "border-outcome-pyrrhic/60 bg-outcome-pyrrhic/15 text-outcome-pyrrhic",
-  },
-  narrow_escape: {
-    label: "Narrow escape",
-    className: "border-outcome-escape/60 bg-outcome-escape/15 text-outcome-escape",
-  },
-};
 
 const PARTS: ReadonlyArray<{ key: keyof ScoreParts; label: string }> = [
   { key: "terrain", label: "Terrain" },
@@ -156,10 +138,6 @@ function BattleCard({
   defaultOpen: boolean;
 }) {
   const { battle, score } = match;
-  const outcome = OUTCOMES[battle.outcome] ?? {
-    label: battle.outcome,
-    className: "border-border bg-muted text-foreground",
-  };
 
   return (
     <article className="rounded-lg border border-border bg-card p-4 text-card-foreground min-[400px]:p-5 sm:p-6">
@@ -185,11 +163,7 @@ function BattleCard({
       </p>
 
       <p className="mt-4">
-        <span
-          className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${outcome.className}`}
-        >
-          {outcome.label}
-        </span>
+        <OutcomeBadge outcome={battle.outcome} />
       </p>
 
       <p className="mt-4 text-base leading-relaxed text-foreground">
@@ -225,6 +199,14 @@ function BattleCard({
           </ul>
         </Disclosure>
       </div>
+
+      <Link
+        to="/battles/$id"
+        params={{ id: battle.id }}
+        className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-primary underline underline-offset-4 transition-colors duration-150 hover:text-foreground"
+      >
+        Read full record
+      </Link>
     </article>
   );
 }
