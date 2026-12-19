@@ -79,7 +79,7 @@
 }
 
 :root {
-  /* Warmonger is a single dark "war room" theme: charcoal, parchment and muted brass. */
+  /* The site uses a single dark "war room" theme: charcoal, parchment and muted brass. */
   color-scheme: dark;
   --radius: 0.5rem;
   --background: oklch(0.185 0.006 70);

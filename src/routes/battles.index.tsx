@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -11,9 +12,9 @@ import {
 } from "@/lib/library";
 import { SECTIONS, type Option } from "@/lib/scenario";
 
-const TITLE = "Battle Library — Warmonger";
+const TITLE = `Battle Library — ${SITE_NAME}`;
 const DESCRIPTION =
-  "Browse every historical battle in Warmonger and filter by terrain, force ratio, outcome and era.";
+  `Browse every historical battle in ${SITE_NAME} and filter by terrain, force ratio, outcome and era.`;
 
 export const Route = createFileRoute("/battles/")({
   validateSearch: parseLibrarySearch,
@@ -73,7 +74,7 @@ function Library() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
       <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-        Warmonger
+        {SITE_NAME}
       </p>
       <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
         Battle Library

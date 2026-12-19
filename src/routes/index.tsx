@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
+import { SITE_NAME } from "@/config";
 import {
   EMPTY_SELECTION,
   SECTIONS,
@@ -15,7 +16,7 @@ import {
   type Selection,
 } from "@/lib/scenario";
 
-const TITLE = "Warmonger — Find the real battle behind your story";
+const TITLE = `${SITE_NAME} — Find the real battle behind your story`;
 const DESCRIPTION =
   "A free tool for writers, worldbuilders, game masters and screenwriters: describe your fictional battle and find the real historical ones that resemble it.";
 
@@ -54,7 +55,7 @@ function Home() {
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
       <header className="mb-8 sm:mb-12">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-          Warmonger
+          {SITE_NAME}
         </p>
         <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
           Find the real battle behind your story
