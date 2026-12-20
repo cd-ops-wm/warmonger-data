@@ -2,7 +2,7 @@ import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
-import { SITE_NAME } from "@/config";
+import { SITE_NAME, pageTitle } from "@/config";
 import { OutcomeBadge } from "@/components/outcome-badge";
 import { battles } from "@/lib/battles";
 import { PART_MAX, findMatches, type Match, type Scenario, type ScoreParts } from "@/lib/matching";
@@ -15,7 +15,7 @@ import {
   type Selection,
 } from "@/lib/scenario";
 
-const TITLE = `Your matching battles — ${SITE_NAME}`;
+const TITLE = pageTitle("Your matching battles");
 const DESCRIPTION =
   "The three real historical battles that most resemble your fictional scenario, with what decided them and lessons for your story.";
 

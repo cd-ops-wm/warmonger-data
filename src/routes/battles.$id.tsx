@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { SITE_NAME } from "@/config";
+import { pageTitle } from "@/config";
 import { OutcomeBadge } from "@/components/outcome-badge";
 import { eraLabel, findBattle } from "@/lib/battles";
 import { labelForTag, type SectionKey } from "@/lib/scenario";
@@ -15,11 +15,11 @@ export const Route = createFileRoute("/battles/$id")({
   head: ({ loaderData, params }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: `Battle not found — ${SITE_NAME}` }, { name: "robots", content: "noindex" }],
+        meta: [{ title: pageTitle("Battle not found") }, { name: "robots", content: "noindex" }],
       };
     }
     const { battle } = loaderData;
-    const title = `${battle.name} (${battle.year}) — ${SITE_NAME}`;
+    const title = pageTitle(`${battle.name} (${battle.year})`);
     return {
       meta: [
         { title },

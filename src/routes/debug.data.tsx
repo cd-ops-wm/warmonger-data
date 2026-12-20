@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { SITE_NAME } from "@/config";
+import { pageTitle } from "@/config";
 import { battles } from "@/lib/battles";
 import { findMatches, type Scenario } from "@/lib/matching";
 
@@ -15,7 +15,7 @@ const SAMPLE_SCENARIO: Scenario = {
 export const Route = createFileRoute("/debug/data")({
   head: () => ({
     meta: [
-      { title: `Battle data — ${SITE_NAME}` },
+      { title: pageTitle("Battle data") },
       { name: "description", content: "Developer view of the loaded battle data." },
       { name: "robots", content: "noindex, nofollow" },
     ],

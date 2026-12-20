@@ -1,4 +1,4 @@
-import { SITE_NAME } from "@/config";
+import { SITE_NAME, pageTitle } from "@/config";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -12,7 +12,7 @@ import {
 } from "@/lib/library";
 import { SECTIONS, type Option } from "@/lib/scenario";
 
-const TITLE = `Battle Library — ${SITE_NAME}`;
+const TITLE = pageTitle("Battle Library");
 const DESCRIPTION =
   `Browse every historical battle in ${SITE_NAME} and filter by terrain, force ratio, outcome and era.`;
 

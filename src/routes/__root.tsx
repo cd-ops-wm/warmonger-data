@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { SITE_NAME } from "../config";
+import { SITE_TITLE } from "../config";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -84,12 +84,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: SITE_NAME },
+      { title: SITE_TITLE },
       {
         name: "description",
         content: "Find real historical battles that resemble your fictional scenario.",
       },
-      { property: "og:title", content: SITE_NAME },
+      { property: "og:title", content: SITE_TITLE },
       {
         property: "og:description",
         content: "Find real historical battles that resemble your fictional scenario.",

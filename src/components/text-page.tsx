@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 
-import { SITE_NAME } from "@/config";
+import { SITE_NAME, pageTitle } from "@/config";
 
 export const textLink =
   "font-semibold text-primary underline underline-offset-4 transition-colors duration-150 hover:text-foreground";
 
 /** Head tags shared by the plain text pages. */
 export function textPageHead(path: string, heading: string, description: string) {
-  const title = `${heading} — ${SITE_NAME}`;
+  const title = pageTitle(heading);
   return {
     meta: [
       { title },

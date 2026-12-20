@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
-import { SITE_NAME } from "@/config";
+import { SITE_NAME, SITE_TAGLINE, SITE_TITLE } from "@/config";
 import {
   EMPTY_SELECTION,
   SECTIONS,
@@ -16,7 +16,7 @@ import {
   type Selection,
 } from "@/lib/scenario";
 
-const TITLE = `${SITE_NAME} — Find the real battle behind your story`;
+const TITLE = SITE_TITLE;
 const DESCRIPTION =
   "A free tool for writers, worldbuilders, game masters and screenwriters: describe your fictional battle and find the real historical ones that resemble it.";
 
@@ -60,7 +60,8 @@ function Home() {
         <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
           Find the real battle behind your story
         </h1>
-        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-4 font-display text-xl leading-snug text-primary">{SITE_TAGLINE}</p>
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
           Describe your fictional scenario and see which battles from history looked the same.
         </p>
       </header>
