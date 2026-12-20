@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
-import { SITE_NAME, pageTitle } from "@/config";
+import { BrandLabel } from "@/components/brand-label";
+import { pageTitle } from "@/config";
 
 export const textLink =
   "font-semibold text-primary underline underline-offset-4 transition-colors duration-150 hover:text-foreground";
@@ -25,9 +26,7 @@ export function textPageHead(path: string, heading: string, description: string)
 export function TextPage({ heading, children }: { heading: string; children: ReactNode }) {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
-      <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-        {SITE_NAME}
-      </p>
+      <BrandLabel />
       <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl">
         {heading}
       </h1>

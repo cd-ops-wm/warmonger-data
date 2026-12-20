@@ -2,7 +2,8 @@ import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
-import { SITE_NAME, pageTitle } from "@/config";
+import { pageTitle } from "@/config";
+import { BrandLabel } from "@/components/brand-label";
 import { OutcomeBadge } from "@/components/outcome-badge";
 import { battles } from "@/lib/battles";
 import { PART_MAX, findMatches, type Match, type Scenario, type ScoreParts } from "@/lib/matching";
@@ -81,9 +82,7 @@ function Results() {
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
-      <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-        {SITE_NAME}
-      </p>
+      <BrandLabel />
       <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
         Your matching battles
       </h1>

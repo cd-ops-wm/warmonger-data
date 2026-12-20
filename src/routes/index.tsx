@@ -2,7 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
-import { SITE_NAME, SITE_TAGLINE, SITE_TITLE } from "@/config";
+import { BrandLabel } from "@/components/brand-label";
+import { SITE_TITLE } from "@/config";
 import {
   EMPTY_SELECTION,
   SECTIONS,
@@ -54,14 +55,11 @@ function Home() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
       <header className="mb-8 sm:mb-12">
-        <p className="mb-5 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
-          {SITE_NAME}
-        </p>
+        <BrandLabel />
         <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
           Find the real battle behind your story
         </h1>
-        <p className="mt-4 font-display text-xl leading-snug text-primary">{SITE_TAGLINE}</p>
-        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
           Describe your fictional scenario and see which battles from history looked the same.
         </p>
       </header>
