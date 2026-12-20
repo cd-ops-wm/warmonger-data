@@ -11,7 +11,7 @@ export function SiteHeader() {
   const atHome = pathname === "/";
 
   return (
-    <header className="border-b border-border">
+    <header className="print-hide border-b border-border">
       <nav
         aria-label="Main"
         className="mx-auto flex w-full max-w-2xl items-center gap-5 px-4 sm:px-5"

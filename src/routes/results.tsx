@@ -5,6 +5,7 @@ import { useId, useState, type ReactNode } from "react";
 import { pageTitle } from "@/config";
 import { BrandLabel } from "@/components/brand-label";
 import { OutcomeBadge } from "@/components/outcome-badge";
+import { PrintButton, PrintFooter, PrintHeader } from "@/components/print-brief";
 import { battles } from "@/lib/battles";
 import { PART_MAX, findMatches, type Match, type Scenario, type ScoreParts } from "@/lib/matching";
 import {
@@ -82,13 +83,16 @@ function Results() {
 
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
-      <BrandLabel />
-      <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
-        Your matching battles
-      </h1>
-      <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-        <span className="font-semibold text-foreground">Your scenario:</span> {recap}
-      </p>
+      {/* On paper each battle carries its own header instead. */}
+      <div className="print-hide">
+        <BrandLabel />
+        <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
+          Your matching battles
+        </h1>
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-foreground">Your scenario:</span> {recap}
+        </p>
+      </div>
 
       {isLooseMatch && (
         <p
@@ -101,21 +105,27 @@ function Results() {
 
       <ol className="mt-8 space-y-6">
         {matches.map((match, index) => (
-          <li key={match.battle.id}>
+          <li key={match.battle.id} className="print-brief">
+            <PrintHeader recap={recap} />
             <BattleCard match={match} rank={index + 1} defaultOpen={index === 0} />
+            <PrintFooter />
           </li>
         ))}
       </ol>
 
-      <div className="mt-10 grid gap-3 sm:grid-cols-2">
+      <div className="print-hide mt-10 grid gap-3 sm:grid-cols-2">
         <Link to="/" search={toSearch(selection)} className={outlineButton}>
           Change my scenario
         </Link>
         <button type="button" onClick={() => void copyLink()} className={solidButton}>
           Copy link to this scenario
         </button>
+        <PrintButton className={`${outlineButton} sm:col-span-2`} />
       </div>
-      <p role="status" className="mt-3 min-h-5 text-center text-sm text-muted-foreground">
+      <p
+        role="status"
+        className="print-hide mt-3 min-h-5 text-center text-sm text-muted-foreground"
+      >
         {copyState === "copied" && "Link copied."}
         {copyState === "failed" &&
           "Could not copy. Copy the address from your browser's address bar instead."}
@@ -185,10 +195,7 @@ function BattleCard({
         <Disclosure title="What happened" defaultOpen={defaultOpen}>
           <p>{battle.summary}</p>
         </Disclosure>
-        <Disclosure
-          title="How terrain, numbers and supply decided it"
-          defaultOpen={defaultOpen}
-        >
+        <Disclosure title="How terrain, numbers and supply decided it" defaultOpen={defaultOpen}>
           <p>{battle.decided_by}</p>
         </Disclosure>
         <Disclosure title="Lessons for Your Story" defaultOpen={defaultOpen}>
@@ -203,7 +210,7 @@ function BattleCard({
       <Link
         to="/battles/$id"
         params={{ id: battle.id }}
-        className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-primary underline underline-offset-4 transition-colors duration-150 hover:text-foreground"
+        className="print-hide mt-2 inline-flex min-h-11 items-center text-base font-semibold text-primary underline underline-offset-4 transition-colors duration-150 hover:text-foreground"
       >
         Read full record
       </Link>
@@ -226,6 +233,8 @@ function Disclosure({
   return (
     <section>
       <h3>
+        {/* The toggle button is hidden on paper; this plain title replaces it. */}
+        <span className="print-only font-display text-lg">{title}</span>
         <button
           type="button"
           aria-expanded={open}
@@ -242,8 +251,7 @@ function Disclosure({
       </h3>
       <div
         id={panelId}
-        hidden={!open}
-        className="reveal pb-4 text-base leading-relaxed text-muted-foreground"
+        className={`disclosure-panel reveal pb-4 text-base leading-relaxed text-muted-foreground ${open ? "" : "hidden"}`}
       >
         {children}
       </div>

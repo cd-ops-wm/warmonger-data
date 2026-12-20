@@ -228,3 +228,118 @@
   border-color: var(--primary);
   background-color: var(--primary);
 }
+
+/* Parts that exist only on paper. */
+.print-only {
+  display: none;
+}
+
+/*
+ * Print stylesheet: a plain black-on-white "battle brief" in a serif font, without
+ * navigation, buttons, filters or the site footer, one battle per page.
+ */
+@page {
+  margin: 18mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0 0 0);
+    --primary: oklch(0 0 0);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(1 0 0);
+    --secondary-foreground: oklch(0 0 0);
+    --muted: oklch(1 0 0);
+    --muted-foreground: oklch(0 0 0);
+    --accent: oklch(1 0 0);
+    --accent-foreground: oklch(0 0 0);
+    --border: oklch(0.6 0 0);
+    --outcome-victory: oklch(0 0 0);
+    --outcome-defeat: oklch(0 0 0);
+    --outcome-pyrrhic: oklch(0 0 0);
+    --outcome-escape: oklch(0 0 0);
+  }
+
+  body,
+  body * {
+    font-family: Georgia, "Times New Roman", Times, serif !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  nav,
+  button,
+  input,
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  /* Collapsed sections are printed in full. */
+  .disclosure-panel {
+    display: block !important;
+  }
+
+  /* The page wrapper fills the screen; on paper that would add a blank page. */
+  .min-h-screen {
+    min-height: 0 !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  /* Each battle after the first starts on a new page. */
+  .print-brief + .print-brief {
+    break-before: page;
+    margin-top: 0 !important;
+  }
+
+  .print-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #000;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .print-brand {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .print-footer {
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #000;
+    font-size: 0.8125rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  li,
+  dl > div {
+    break-inside: avoid;
+  }
+
+  .print-brief {
+    break-inside: auto;
+  }
+}

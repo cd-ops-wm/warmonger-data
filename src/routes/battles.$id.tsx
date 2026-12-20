@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { pageTitle } from "@/config";
 import { OutcomeBadge } from "@/components/outcome-badge";
+import { PrintButton, PrintFooter, PrintHeader } from "@/components/print-brief";
 import { eraLabel, findBattle } from "@/lib/battles";
 import { labelForTag, type SectionKey } from "@/lib/scenario";
 
@@ -44,7 +45,7 @@ const mainClass = "mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-8 sm:px-5 sm:pt
 
 function BackToLibrary() {
   return (
-    <Link to="/battles" className={backLink}>
+    <Link to="/battles" className={`print-hide ${backLink}`}>
       Back to library
     </Link>
   );
@@ -74,14 +75,19 @@ function BattleRecord() {
 
   return (
     <main className={mainClass}>
+      <PrintHeader />
       <BackToLibrary />
       <h1 className="mt-4 font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
         {battle.name}
       </h1>
+      <PrintButton className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-primary px-6 text-base font-semibold text-primary transition-colors duration-150 hover:bg-primary hover:text-primary-foreground sm:w-auto" />
 
       <dl className="mt-8 divide-y divide-border border-y border-border">
         {facts.map((fact) => (
-          <div key={fact.label} className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+          <div
+            key={fact.label}
+            className="grid gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4"
+          >
             <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground sm:pt-1">
               {fact.label}
             </dt>
@@ -109,9 +115,10 @@ function BattleRecord() {
         </ul>
       </section>
 
-      <div className="mt-10 border-t border-border pt-4">
+      <div className="print-hide mt-10 border-t border-border pt-4">
         <BackToLibrary />
       </div>
+      <PrintFooter />
     </main>
   );
 }

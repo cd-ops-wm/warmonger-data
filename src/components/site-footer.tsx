@@ -5,7 +5,7 @@ const footerLink =
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border px-5 py-8 text-center text-sm text-muted-foreground">
+    <footer className="print-hide border-t border-border px-5 py-8 text-center text-sm text-muted-foreground">
       <nav aria-label="Footer" className="mb-3 flex flex-wrap justify-center gap-x-5">
         <Link to="/about" className={footerLink}>
           About
