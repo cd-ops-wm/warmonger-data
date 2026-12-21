@@ -16,6 +16,9 @@ export function SiteFooter() {
         <Link to="/data-notes" className={footerLink}>
           Data notes
         </Link>
+        <Link to="/support" className={footerLink}>
+          Support
+        </Link>
       </nav>
       Free and open source
     </footer>

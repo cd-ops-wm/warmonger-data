@@ -134,6 +134,15 @@ function Results() {
       <p className="mt-10 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">
         Troop numbers are scholarly estimates, and tags reflect curator judgment.
       </p>
+
+      <p className="print-hide mt-2 text-sm text-muted-foreground">
+        <Link
+          to="/support"
+          className="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors duration-150 hover:text-foreground"
+        >
+          Support this project
+        </Link>
+      </p>
     </main>
   );
 }

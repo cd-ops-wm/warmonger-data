@@ -14,6 +14,8 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContributeRouteImport } from './routes/contribute'
 import { Route as DataNotesRouteImport } from './routes/data-notes'
 import { Route as ResultsRouteImport } from './routes/results'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as SupportersRouteImport } from './routes/supporters'
 import { Route as BattlesIndexRouteImport } from './routes/battles.index'
 import { Route as BattlesIdRouteImport } from './routes/battles.$id'
 import { Route as DebugDataRouteImport } from './routes/debug.data'
@@ -43,6 +45,16 @@ const ResultsRoute = ResultsRouteImport.update({
   path: '/results',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportersRoute = SupportersRouteImport.update({
+  id: '/supporters',
+  path: '/supporters',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BattlesIndexRoute = BattlesIndexRouteImport.update({
   id: '/battles/',
   path: '/battles/',
@@ -65,6 +77,8 @@ export interface FileRoutesByFullPath {
   '/contribute': typeof ContributeRoute
   '/data-notes': typeof DataNotesRoute
   '/results': typeof ResultsRoute
+  '/support': typeof SupportRoute
+  '/supporters': typeof SupportersRoute
   '/battles/$id': typeof BattlesIdRoute
   '/debug/data': typeof DebugDataRoute
   '/battles/': typeof BattlesIndexRoute
@@ -75,6 +89,8 @@ export interface FileRoutesByTo {
   '/contribute': typeof ContributeRoute
   '/data-notes': typeof DataNotesRoute
   '/results': typeof ResultsRoute
+  '/support': typeof SupportRoute
+  '/supporters': typeof SupportersRoute
   '/battles/$id': typeof BattlesIdRoute
   '/debug/data': typeof DebugDataRoute
   '/battles': typeof BattlesIndexRoute
@@ -86,6 +102,8 @@ export interface FileRoutesById {
   '/contribute': typeof ContributeRoute
   '/data-notes': typeof DataNotesRoute
   '/results': typeof ResultsRoute
+  '/support': typeof SupportRoute
+  '/supporters': typeof SupportersRoute
   '/battles/$id': typeof BattlesIdRoute
   '/debug/data': typeof DebugDataRoute
   '/battles/': typeof BattlesIndexRoute
@@ -98,6 +116,8 @@ export interface FileRouteTypes {
     | '/contribute'
     | '/data-notes'
     | '/results'
+    | '/support'
+    | '/supporters'
     | '/battles/$id'
     | '/debug/data'
     | '/battles/'
@@ -108,6 +128,8 @@ export interface FileRouteTypes {
     | '/contribute'
     | '/data-notes'
     | '/results'
+    | '/support'
+    | '/supporters'
     | '/battles/$id'
     | '/debug/data'
     | '/battles'
@@ -118,6 +140,8 @@ export interface FileRouteTypes {
     | '/contribute'
     | '/data-notes'
     | '/results'
+    | '/support'
+    | '/supporters'
     | '/battles/$id'
     | '/debug/data'
     | '/battles/'
@@ -129,6 +153,8 @@ export interface RootRouteChildren {
   ContributeRoute: typeof ContributeRoute
   DataNotesRoute: typeof DataNotesRoute
   ResultsRoute: typeof ResultsRoute
+  SupportRoute: typeof SupportRoute
+  SupportersRoute: typeof SupportersRoute
   BattlesIdRoute: typeof BattlesIdRoute
   DebugDataRoute: typeof DebugDataRoute
   BattlesIndexRoute: typeof BattlesIndexRoute
@@ -171,6 +197,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResultsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supporters': {
+      id: '/supporters'
+      path: '/supporters'
+      fullPath: '/supporters'
+      preLoaderRoute: typeof SupportersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/battles/': {
       id: '/battles/'
       path: '/battles'
@@ -201,6 +241,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContributeRoute: ContributeRoute,
   DataNotesRoute: DataNotesRoute,
   ResultsRoute: ResultsRoute,
+  SupportRoute: SupportRoute,
+  SupportersRoute: SupportersRoute,
   BattlesIdRoute: BattlesIdRoute,
   DebugDataRoute: DebugDataRoute,
   BattlesIndexRoute: BattlesIndexRoute,
