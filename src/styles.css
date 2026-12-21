@@ -290,6 +290,11 @@
     display: block !important;
   }
 
+  /* No fade-in on paper: a section caught mid-fade would print pale. */
+  .reveal {
+    animation: none !important;
+  }
+
   /* The page wrapper fills the screen; on paper that would add a blank page. */
   .min-h-screen {
     min-height: 0 !important;

@@ -82,7 +82,7 @@ function Library() {
         Every battle in the collection. Filter the list or search by name and location.
       </p>
 
-      <div className="mt-8">
+      <div className="print-hide mt-8">
         <label htmlFor="library-search" className="text-sm font-semibold text-foreground">
           Search name or location
         </label>
@@ -99,7 +99,7 @@ function Library() {
         />
       </div>
 
-      <div className="mt-6 space-y-5">
+      <div className="print-hide mt-6 space-y-5">
         {FILTER_GROUPS.map((group) => (
           <div key={group.key} role="group" aria-label={group.title}>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
