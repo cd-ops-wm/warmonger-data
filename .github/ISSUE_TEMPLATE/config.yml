@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/cd-ops-wm/warmonger-data/discussions
+    about: Ask questions or suggest features here.
