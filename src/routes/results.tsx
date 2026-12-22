@@ -36,6 +36,8 @@ export const Route = createFileRoute("/results")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/results" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: "/results" }],
   }),
@@ -82,7 +84,7 @@ function Results() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
+    <main id="main-content" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
       {/* On paper each battle carries its own header instead. */}
       <div className="print-hide">
         <BrandLabel />

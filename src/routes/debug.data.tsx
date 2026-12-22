@@ -26,7 +26,7 @@ export const Route = createFileRoute("/debug/data")({
 function DebugData() {
   const { matches, isLooseMatch } = findMatches(SAMPLE_SCENARIO, battles);
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-16 pt-10 sm:pt-16">
+    <main id="main-content" className="mx-auto w-full max-w-2xl flex-1 px-5 pb-16 pt-10 sm:pt-16">
       <h1 className="font-display text-3xl text-foreground">Battle data</h1>
       <p className="mt-3 text-lg text-muted-foreground">
         Battles loaded: <span className="font-semibold text-foreground">{battles.length}</span>

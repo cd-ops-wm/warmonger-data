@@ -30,6 +30,8 @@ export const Route = createFileRoute("/battles/$id")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: `/battles/${params.id}` },
         { name: "twitter:card", content: "summary" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: battle.summary },
       ],
       links: [{ rel: "canonical", href: `/battles/${params.id}` }],
     };
@@ -74,7 +76,7 @@ function BattleRecord() {
   ];
 
   return (
-    <main className={mainClass}>
+    <main id="main-content" className={mainClass}>
       <PrintHeader />
       <BackToLibrary />
       <h1 className="mt-4 font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl sm:text-5xl">
@@ -125,7 +127,7 @@ function BattleRecord() {
 
 function BattleNotFound() {
   return (
-    <main className={mainClass}>
+    <main id="main-content" className={mainClass}>
       <h1 className="font-display text-3xl text-foreground">Battle not found</h1>
       <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
         There is no battle with this address in the library.
@@ -140,7 +142,7 @@ function BattleNotFound() {
 function BattleError({ error }: ErrorComponentProps) {
   console.error(error);
   return (
-    <main className={mainClass}>
+    <main id="main-content" className={mainClass}>
       <h1 className="font-display text-3xl text-foreground">This battle didn't load</h1>
       <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
         Something went wrong. Go back to the library and try again.

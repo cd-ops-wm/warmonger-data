@@ -5,6 +5,10 @@ export const SITE_TAGLINE: string = "Battle & Siege Finder for Creatives";
 /** The full title used in browser tabs and share previews. */
 export const SITE_TITLE: string = `${SITE_NAME} | ${SITE_TAGLINE}`;
 
+/** The short description used in search results and share previews. */
+export const SITE_DESCRIPTION: string =
+  "Find real historical battles that resemble your fictional scenario.";
+
 /** Title for one page: the page's own name first, then the full site title. */
 export function pageTitle(page?: string): string {
   return page ? `${page} | ${SITE_TITLE}` : SITE_TITLE;

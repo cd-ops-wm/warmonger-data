@@ -18,6 +18,8 @@ export function textPageHead(path: string, heading: string, description: string)
       { property: "og:type", content: "website" },
       { property: "og:url", content: path },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
     links: [{ rel: "canonical", href: path }],
   };
@@ -25,7 +27,7 @@ export function textPageHead(path: string, heading: string, description: string)
 
 export function TextPage({ heading, children }: { heading: string; children: ReactNode }) {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
+    <main id="main-content" className="mx-auto w-full max-w-2xl flex-1 px-4 pb-16 pt-10 sm:px-5 sm:pt-16">
       <BrandLabel />
       <h1 className="font-display text-[2rem] leading-[1.1] text-foreground min-[400px]:text-4xl">
         {heading}
