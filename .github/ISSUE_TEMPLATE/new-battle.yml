@@ -1,0 +1,127 @@
+name: Suggest a battle or siege
+description: Propose a real historical battle or siege for the finder.
+title: "[Battle] "
+labels: ["new-battle"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Please write in your own words (do not paste text from Wikipedia, books or websites) and cite at least two reliable sources. The tags describe ONE side, called the viewpoint.
+  - type: input
+    id: name
+    attributes:
+      label: Battle or siege name
+    validations:
+      required: true
+  - type: input
+    id: year_location
+    attributes:
+      label: Year and location
+      placeholder: "Example: 1453, Constantinople"
+    validations:
+      required: true
+  - type: input
+    id: viewpoint
+    attributes:
+      label: Viewpoint side
+      description: Which side do the tags below describe?
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome for that side
+      options:
+        - victory
+        - defeat
+        - pyrrhic
+        - narrow_escape
+    validations:
+      required: true
+  - type: dropdown
+    id: terrain
+    attributes:
+      label: Main terrain
+      options:
+        - mountain_pass
+        - open_plains
+        - river_crossing
+        - walled_city
+        - forest
+        - desert
+        - coast_sea
+    validations:
+      required: true
+  - type: input
+    id: terrain_alt
+    attributes:
+      label: Secondary terrain tags (optional)
+      description: Comma-separated, using the same tag names as above.
+  - type: dropdown
+    id: force_ratio
+    attributes:
+      label: Force ratio from the viewpoint side
+      options:
+        - heavily_outnumbered
+        - roughly_equal
+        - overwhelming_force
+    validations:
+      required: true
+  - type: checkboxes
+    id: composition
+    attributes:
+      label: Army composition of the viewpoint side
+      options:
+        - label: heavy_cavalry
+        - label: infantry
+        - label: archers_skirmishers
+        - label: artillery_siege_engines
+        - label: naval
+  - type: dropdown
+    id: supply
+    attributes:
+      label: Main supply situation
+      options:
+        - well_supplied
+        - cut_off_starving
+        - weather_crisis
+        - foraging
+    validations:
+      required: true
+  - type: input
+    id: supply_alt
+    attributes:
+      label: Secondary supply tags (optional)
+      description: Comma-separated.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary (2 sentences, your own words)
+    validations:
+      required: true
+  - type: textarea
+    id: decided_by
+    attributes:
+      label: How terrain, numbers and supply decided it (2 sentences)
+    validations:
+      required: true
+  - type: textarea
+    id: lessons
+    attributes:
+      label: Three lessons for a story, one per line
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources (at least two reliable ones)
+      description: Books, academic articles, museum or archive pages.
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Agreement
+      options:
+        - label: I wrote this in my own words and agree it may be published under CC BY 4.0.
+          required: true
