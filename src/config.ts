@@ -13,6 +13,6 @@ export const SITE_DESCRIPTION: string =
 export function pageTitle(page?: string): string {
   return page ? `${page} | ${SITE_TITLE}` : SITE_TITLE;
 }
-export const REPO_URL: string = "";
-export const ISSUE_FORM_URL: string = "";
+export const REPO_URL: string = "https://github.com/cd-ops-wm/warmonger-data";
+export const ISSUE_FORM_URL: string = "https://github.com/cd-ops-wm/warmonger-data/issues/new?template=new-battle.yml";
 export const SUPPORT_URL: string = "";
