@@ -5,7 +5,7 @@ import { SUPPORT_URL } from "@/config";
 
 const HEADING = "Support This Project";
 const DESCRIPTION =
-  "Warmonger is free and open source. If it helped your story, you can chip in with a voluntary Supporter Pass.";
+  "Get the Warmonger Battle Brief Workbook, a printable set of worksheets and checklists for building scenes from real history. Pay what you like, starting at $5.";
 const SUPPORT_EMAIL = "erhansaas@gmail.com";
 
 export const Route = createFileRoute("/support")({
@@ -27,7 +27,7 @@ function Support() {
         is a digital product, not a charitable donation, and it is not tax-deductible.
       </p>
       <p>
-        Pay what you like, starting at $5. Payments are handled by Polar, which acts as merchant of
+        Payments are handled by Polar, which acts as merchant of
         record: Polar is the seller on your receipt and collects any sales tax or VAT that applies.
         Polar will ask for your email so it can send your receipt and download link.
       </p>
