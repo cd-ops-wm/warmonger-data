@@ -21,14 +21,15 @@ function Support() {
         paying anything.
       </p>
       <p>
-        If it helped your story, you can chip in toward the time it takes to check sources and add
-        new battles. A supporter payment is a voluntary purchase of the Supporter Pass, a small
-        digital thank-you pack. It is not a charitable donation and it is not tax-deductible.
+        If it helped your story, you can get the Battle Brief Workbook, a printable set of
+        worksheets and checklists for building scenes from real history. Pay what you like, starting
+        at $5. Purchases also help cover the time it takes to check sources and add new battles. It
+        is a digital product, not a charitable donation, and it is not tax-deductible.
       </p>
       <p>
-        Pay what you like, starting at $5. Payments are handled by Polar, which acts as merchant
-        of record: Polar is the seller on your receipt and collects any sales tax or VAT that
-        applies. Polar will ask for your email so it can send your receipt and download link.
+        Pay what you like, starting at $5. Payments are handled by Polar, which acts as merchant of
+        record: Polar is the seller on your receipt and collects any sales tax or VAT that applies.
+        Polar will ask for your email so it can send your receipt and download link.
       </p>
       <p>
         If something goes wrong, email{" "}
