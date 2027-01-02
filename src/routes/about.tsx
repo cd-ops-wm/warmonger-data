@@ -76,6 +76,12 @@ function About() {
         variety. When even the best score is below {LOOSE_MATCH_BELOW}, the results are marked as
         the nearest available rather than a close match.
       </p>
+      <h2>Privacy</h2>
+      <p>
+        This app has no accounts and does not ask for personal information. If you buy the optional
+        Battle Brief Workbook, the payment is handled by Polar, which collects your email and payment
+        details under its own privacy policy.
+      </p>
       <p>
         <Link to="/" className={textLink}>
           Describe your scenario
