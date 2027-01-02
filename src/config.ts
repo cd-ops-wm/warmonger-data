@@ -15,4 +15,4 @@ export function pageTitle(page?: string): string {
 }
 export const REPO_URL: string = "https://github.com/cd-ops-wm/warmonger-data";
 export const ISSUE_FORM_URL: string = "https://github.com/cd-ops-wm/warmonger-data/issues/new?template=new-battle.yml";
-export const SUPPORT_URL: string = "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_mI6eZIdeky2iHw37qoKQkzOkpPY808XGGsrD50KVP69/redirect";
+export const SUPPORT_URL: string = "https://buy.polar.sh/polar_cl_rHo9Dpk1kTYmvjrCcbd9j7PdHhEe34HtMEgFf0xSUWB";
